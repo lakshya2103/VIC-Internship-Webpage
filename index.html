@@ -1964,6 +1964,15 @@ window.addEventListener('hashchange',function(){setTimeout(guard,60)});document.
  .app-tab[aria-current="page"] .app-tab-lbl{font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 }
 </style>
+<style id="mobile-dock-glass">
+@media (max-width:767.98px), (max-width:1024px) and (orientation:portrait){
+ .app-tabbar{background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(20px) saturate(1.9) brightness(1.06);backdrop-filter:blur(20px) saturate(1.9) brightness(1.06);border:1px solid rgba(255,255,255,.75);box-shadow:0 14px 36px rgba(37,31,32,.2),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.35)}
+ .app-tab{color:#251F20}
+ .app-tab[aria-current="page"]{background:rgba(65,43,253,.94);color:#fff;box-shadow:0 8px 18px rgba(65,43,253,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.app-tabbar{background:rgba(255,255,255,.96)}}
+</style>
+
 
 
 <script id="mobile-app-js">
@@ -2003,6 +2012,39 @@ dots('.internship-flow','.flow-step');dots('.module-cards-row','.glass-card');
 function t(){var o=n.classList.toggle('open');n.setAttribute('aria-expanded',String(o))}
 n.addEventListener('click',t);n.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})})();
 </script>
+<script id="dock-modules-fix">
+(function(){
+ var t=document.querySelector('.app-tab[data-tab="modules"]');if(!t)return;
+ t.style.touchAction='manipulation';
+ var busy=0;
+ function target(){var m=document.getElementById('modules-home');if(!m)return null;
+  var h=document.getElementById('main-header');var off=h?h.getBoundingClientRect().height:0;
+  return Math.max(0,Math.round(m.getBoundingClientRect().top+window.pageYOffset-off+8))}
+ function run(e){
+  if(e){e.preventDefault();e.stopImmediatePropagation()}
+  var hv=document.getElementById('home-view');
+  ['internship-view','resources-view','about-view'].forEach(function(id){var v=document.getElementById(id);if(v)v.style.display='none'});
+  if(hv)hv.style.display='';
+  var hh=document.getElementById('main-header');if(hh)hh.classList.add('hero-header');
+  try{history.replaceState(null,'','#modules-home')}catch(x){}
+  document.querySelectorAll('.app-tab[data-tab]').forEach(function(a){a.dataset.tab==='modules'?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  var id=++busy,n=0;
+  (function step(){if(id!==busy)return;var y=target();if(y!==null)window.scrollTo(0,y);
+   if(++n<14)setTimeout(step,n<4?40:120)})();
+ }
+ t.addEventListener('click',run,true);
+ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.app-tab,a[data-view]');if(a&&a!==t)busy++},true);
+})();
+</script>
+<script id="dock-top-fix">
+(function(){
+ var tabs=document.querySelectorAll('.app-tab[data-view]');
+ function top(){window.scrollTo(0,0)}
+ tabs.forEach(function(t){t.addEventListener('click',function(){[0,50,150,400,800].forEach(function(ms){setTimeout(function(){var h=location.hash;if(h==='#internships-page'||h==='#resources'||h==='#about')top()},ms)})})});
+})();
+</script>
+
+
 <style id="fb-drag-css">
 /* ===== testimonials: drag, momentum, focus-zoom ===== */
 .fb-viewport{overflow:hidden;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}
