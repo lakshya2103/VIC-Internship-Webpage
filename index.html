@@ -1954,6 +1954,17 @@ window.addEventListener('hashchange',function(){setTimeout(guard,60)});document.
 }
 @media (max-width:767.98px) and (max-height:520px){.app-tab-lbl{display:none!important}.app-tab[aria-current="page"]{padding:0}}
 </style>
+<style id="mobile-dock-fit">
+@media (max-width:767.98px), (max-width:1024px) and (orientation:portrait){
+ .app-tabbar{width:min(calc(100vw - 20px),420px);padding:6px;gap:2px;overflow:hidden}
+ .app-tab{flex:1 1 0;min-width:0;min-height:44px}
+ .app-tab-ico{width:100%;max-width:48px;height:44px;margin:0 auto}
+ .app-tab[aria-current="page"]{flex:0 1 auto;min-width:0;padding:0 14px 0 4px;gap:4px}
+ .app-tab[aria-current="page"] .app-tab-ico{width:36px;flex:0 0 36px;height:40px}
+ .app-tab[aria-current="page"] .app-tab-lbl{font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+}
+</style>
+
 
 <script id="mobile-app-js">
 (function(){
