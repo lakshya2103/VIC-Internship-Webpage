@@ -1972,6 +1972,12 @@ window.addEventListener('hashchange',function(){setTimeout(guard,60)});document.
 }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.app-tabbar{background:rgba(255,255,255,.96)}}
 </style>
+<style id="mobile-brand-fit">
+@media (max-width:767.98px), (max-width:1024px) and (orientation:portrait){
+ #main-header .navbar-brand{white-space:normal;overflow:visible;text-overflow:clip;font-size:clamp(.8rem,4.2vw,1rem)!important;line-height:1.15;letter-spacing:-.01em}
+}
+</style>
+
 
 
 
