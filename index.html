@@ -1937,6 +1937,24 @@ window.addEventListener('hashchange',function(){setTimeout(guard,60)});document.
 }
 @media (max-width:767.98px) and (max-height:520px){.app-tabbar{padding-top:2px}.app-tab{min-height:44px}.app-tab-lbl{display:none}}
 </style>
+<style id="mobile-dock-css">
+/* Floating pill dock (mobile): icon-only circles, active tab = filled indigo pill with label */
+@media (max-width:767.98px), (max-width:1024px) and (orientation:portrait){
+ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+ .app-tabbar{left:50%;right:auto;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100vw - 28px),420px);padding:8px;gap:4px;justify-content:space-between;align-items:center;background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid rgba(37,31,32,.06);border-radius:999px;box-shadow:0 14px 36px rgba(37,31,32,.18),0 2px 8px rgba(37,31,32,.08)}
+ .app-tab{flex:0 0 auto;flex-direction:row;gap:8px;min-height:48px;min-width:48px;padding:0;border-radius:999px;color:#4A4450;justify-content:center;transition:background .25s ease,color .25s ease,padding .25s ease}
+ .app-tab-ico{width:48px;height:48px;border-radius:50%;background:transparent!important}
+ .app-tab-ico svg{width:22px;height:22px}
+ .app-tab-lbl{display:none;font-size:.86rem;font-weight:700;letter-spacing:0}
+ .app-tab[aria-current="page"]{background:#412BFD;color:#fff;padding:0 18px 0 6px;box-shadow:0 8px 18px rgba(65,43,253,.3)}
+ .app-tab[aria-current="page"] .app-tab-ico{width:40px;height:40px;background:transparent!important}
+ .app-tab[aria-current="page"] .app-tab-lbl{display:block;color:#fff}
+ .app-tab:not([aria-current="page"]):hover .app-tab-ico{background:#EEEBFF!important}
+ .app-tab:focus-visible{outline:3px solid #412BFD;outline-offset:2px}
+}
+@media (max-width:767.98px) and (max-height:520px){.app-tab-lbl{display:none!important}.app-tab[aria-current="page"]{padding:0}}
+</style>
+
 <script id="mobile-app-js">
 (function(){
 var $=function(s,r){return (r||document).querySelector(s)};
